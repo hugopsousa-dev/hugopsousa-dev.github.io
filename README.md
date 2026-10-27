@@ -1,5 +1,5 @@
-# Traducoes PT-BR — Huguera
+# Huguera — Traduções de jogos
 
-Vitrine das traducoes de jogos para Wii U e outros consoles da Nintendo.
+Site público: https://hugopsousa-dev.github.io/
 
-Site: https://hugopsousa-dev.github.io/
+[Guia de instalação](GUIA_INSTALACAO.md). Cada jogo tem download do pacote e guia específico. Os ZIPs de release contêm somente deltas, código próprio e documentação; os arquivos de jogo são fornecidos e reconstruídos localmente pelo usuário.

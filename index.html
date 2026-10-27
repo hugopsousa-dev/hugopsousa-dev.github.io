@@ -10,7 +10,7 @@
   :root{
     --bg:#05060a; --panel:#0a0d16; --panel2:#0e1320;
     --cyan:#00f0ff; --magenta:#ff2bd6; --yellow:#f8f005; --green:#28ff9a;
-    --txt:#d6f7ff; --muted:#5f7184; --line:#16263a;
+    --txt:#d6f7ff; --muted:#9aabba; --line:#16263a;
     --glow-c:0 0 12px rgba(0,240,255,.55); --glow-m:0 0 12px rgba(255,43,214,.55);
   }
   *{box-sizing:border-box}
@@ -68,13 +68,13 @@
     clip-path:polygon(0 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px))}
   .search:focus-within{border-color:var(--cyan);box-shadow:var(--glow-c)}
   .search span{color:var(--cyan)}
-  .search input{flex:1;background:none;border:0;color:var(--txt);font-family:"Share Tech Mono";
+  .search input{min-width:0;flex:1;background:none;border:0;color:var(--txt);font-family:"Share Tech Mono";
     font-size:15px;outline:none}
   .search input::placeholder{color:var(--muted)}
   .count-lbl{color:var(--muted);font-size:12px;white-space:nowrap;letter-spacing:.1em}
 
   /* ---------- grid / cards ---------- */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;padding-bottom:46px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;padding-bottom:46px}
   .card{position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel));
     border:1px solid var(--line);display:flex;flex-direction:column;
     clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);
@@ -112,6 +112,7 @@
     letter-spacing:.06em;border-top:1px dashed var(--line);padding-top:10px}
   .foot-link a{color:var(--magenta);text-decoration:none;text-shadow:var(--glow-m)}
 
+  .instructions{display:block;margin:20px auto;color:var(--cyan);font-size:16px} a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px} .install-note{font:15px/1.5 system-ui,sans-serif;margin:0} .install-guide{color:var(--cyan);font:16px/1.4 system-ui,sans-serif;padding:8px 0;display:block}
   footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:28px 0 56px;text-align:center;
     color:var(--muted);font-size:12px;letter-spacing:.08em}
   footer a{color:var(--cyan);text-decoration:none;text-shadow:var(--glow-c)}
@@ -126,7 +127,8 @@
     <p class="brand">HUGUERA <b>//</b> TRADUÇÕES_BR</p>
     <h1><span class="l1 g">JOGOS</span><span class="l2">Em Português</span></h1>
     <p class="tag">Traduções não-oficiais feitas por fã para <b>Wii U</b> e outros consoles da Nintendo.
-       Baixe, extraia, jogue no seu idioma. <b>Sugira o próximo no canal.</b></p>
+       Baixe o pacote, gere a tradução com sua cópia do jogo e siga o guia de instalação. <b>Sugira o próximo no canal.</b></p>
+    <a class="instructions" href="instalacao.html">Primeira vez? Veja como instalar, passo a passo →</a>
     <div class="stats">
       <div class="stat"><b id="st-new" style="font-size:15px">—</b><small>Mais recente</small></div>
     </div>
@@ -135,12 +137,17 @@
   <div class="toolbar">
     <label class="search">
       <span>&gt;_</span>
-      <input id="q" type="text" placeholder="buscar jogo...">
+      <input id="q" type="search" aria-label="Buscar jogo" placeholder="buscar jogo...">
     </label>
     <span class="count-lbl" id="count"></span>
   </div>
 
   <div class="grid" id="grid"></div>
+  <noscript><p>Ative o JavaScript para buscar jogos ou use os links abaixo. Leia o guia antes de instalar.</p><ul>
+    <li><a href="guias/FatalFrame-MOBW-PTBR.html">Fatal Frame — guia e requisitos</a> · <a href="https://github.com/hugopsousa-dev/fatal-frame-mobw-ptbr-wiiu/releases/latest/download/FatalFrame-MOBW_PTBR_WiiU_Patch.zip">Baixar ZIP</a></li>
+    <li><a href="guias/NFS-MWU-PTBR.html">NFS Most Wanted U — guia</a> · <a href="https://github.com/hugopsousa-dev/nfs-mwu-ptbr-wiiu/releases/latest/download/NFS-MostWanted-U_PTBR_WiiU.zip">Baixar ZIP</a></li>
+    <li><a href="guias/DXHR-PTBR.html">Deus Ex — guia</a> · <a href="https://github.com/hugopsousa-dev/dxhr-ptbr-wiiu/releases/latest/download/DXHR_PTBR_WiiU.zip">Baixar ZIP</a></li>
+  </ul></noscript>
 
   <footer>
     [ feito por <b>Hugo &lt;Huguera&gt;</b> ]&nbsp;&nbsp;
@@ -163,22 +170,25 @@ const GITHUB   = "https://github.com/hugopsousa-dev";  // <-- seu GitHub
 const GAMES = [
   {
     titulo:"Fatal Frame: Maiden of Black Water",
-    tipo:"Tradução", cor:"#28ff9a", data:"2026-07-20", novo:true,
-    downloads:{ WiiU:0 },
+    guia:"guias/FatalFrame-MOBW-PTBR.html", regiao:"EUR · 00050000101D3F00", nota:"Gerador v1.1. Requer conteúdo no SD e instalação adicional do RPX no Wii U por FTP.",
+    tipo:"Tradução", cor:"#28ff9a", data:"2026-10-27", novo:true,
+
     links:{ WiiU:"https://github.com/hugopsousa-dev/fatal-frame-mobw-ptbr-wiiu/releases/latest/download/FatalFrame-MOBW_PTBR_WiiU_Patch.zip" },
     reportar:"https://github.com/hugopsousa-dev/fatal-frame-mobw-ptbr-wiiu/issues"
   },
   {
     titulo:"Need for Speed: Most Wanted U",
-    tipo:"Tradução", cor:"#ff2bd6", data:"2026-06-19", novo:true,
-    downloads:{ WiiU:0 },
+    guia:"guias/NFS-MWU-PTBR.html", regiao:"USA · 0005000010128800", nota:"Gerador v1.1. Selecione os dois BNDLs da sua cópia para criar a pasta pronta para o SD.",
+    tipo:"Tradução", cor:"#ff2bd6", data:"2026-10-27", novo:true,
+
     links:{ WiiU:"https://github.com/hugopsousa-dev/nfs-mwu-ptbr-wiiu/releases/latest/download/NFS-MostWanted-U_PTBR_WiiU.zip" },
     reportar:"https://github.com/hugopsousa-dev/nfs-mwu-ptbr-wiiu/issues"
   },
   {
     titulo:"Deus Ex: Human Revolution — Director's Cut",
-    tipo:"Tradução", cor:"#00f0ff", data:"2026-06-01", novo:false,
-    downloads:{ WiiU:0 },
+    guia:"guias/DXHR-PTBR.html", regiao:"USA · 000500001012BA00", nota:"Gerador v1.1 corrigido. Substitui o ZIP v1.0, que continha arquivos de outro jogo. Use os bigfiles da sua cópia.",
+    tipo:"Tradução", cor:"#00f0ff", data:"2026-10-27", novo:false,
+
     links:{ WiiU:"https://github.com/hugopsousa-dev/dxhr-ptbr-wiiu/releases/latest/download/DXHR_PTBR_WiiU.zip" },
     reportar:"https://github.com/hugopsousa-dev/dxhr-ptbr-wiiu/issues"
   }
@@ -192,10 +202,10 @@ function render(list){
   list.forEach(g=>{
     const plats=Object.keys(g.links);
     const dls=plats.map(p=>{
-      const n=(g.downloads&&g.downloads[p]!=null)?`<span class="n">${fmt(g.downloads[p])} dl</span>`:'';
+
       return `<a class="dl" href="${g.links[p]}">
         <span class="pf"><span class="dot"></span>${p}</span>
-        <span class="go">${n} BAIXAR ↓</span></a>`;
+        <span class="go">BAIXAR ZIP v1.1 ↓</span></a>`;
     }).join('');
     const card=document.createElement('div');
     card.className='card';
@@ -209,16 +219,19 @@ function render(list){
         ${plats.map(p=>`<span class="badge">${p}</span>`).join('')}
       </div>
       <div class="body">
+        <p class="install-note">${g.regiao}</p>
+        <p class="install-note">${g.nota}</p>
+        <a class="install-guide" href="${g.guia}">COMO INSTALAR — passo a passo →</a>
         <div class="dls">${dls}</div>
         <div class="foot-link">
-          <span>atualizado ${new Date(g.data).toLocaleDateString('pt-BR')}</span>
+          <span>atualizado ${g.data.split('-').reverse().join('/')}</span>
           ${g.reportar?`<a href="${g.reportar}">reportar erro</a>`:''}
         </div>
       </div>`;
     grid.appendChild(card);
   });
 }
-const totalDls=GAMES.reduce((s,g)=>s+Object.values(g.downloads||{}).reduce((a,b)=>a+b,0),0);
+
 const newest=[...GAMES].sort((a,b)=>new Date(b.data)-new Date(a.data))[0];
 document.getElementById('st-new').textContent=newest?newest.titulo.split(':')[0].split('—')[0].trim():'—';
 document.getElementById('yt').href=CANAL_YT;
