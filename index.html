@@ -112,6 +112,7 @@
     letter-spacing:.06em;border-top:1px dashed var(--line);padding-top:10px}
   .foot-link a{color:var(--magenta);text-decoration:none;text-shadow:var(--glow-m)}
 
+  .web-start{display:block;background:var(--cyan);color:#00131b;padding:12px 14px;text-decoration:none;font:700 16px/1.4 system-ui,sans-serif;border-radius:4px}.web-start:hover{background:#9bfbff}
   .instructions{display:block;margin:20px auto;color:var(--cyan);font-size:16px} a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px} .install-note{font:15px/1.5 system-ui,sans-serif;margin:0} .install-guide{color:var(--cyan);font:16px/1.4 system-ui,sans-serif;padding:8px 0;display:block}
   footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:28px 0 56px;text-align:center;
     color:var(--muted);font-size:12px;letter-spacing:.08em}
@@ -127,7 +128,7 @@
     <p class="brand">HUGUERA <b>//</b> TRADUÇÕES_BR</p>
     <h1><span class="l1 g">JOGOS</span><span class="l2">Em Português</span></h1>
     <p class="tag">Traduções não-oficiais feitas por fã para <b>Wii U</b> e outros consoles da Nintendo.
-       Baixe o pacote, gere a tradução com sua cópia do jogo e siga o guia de instalação. <b>Sugira o próximo no canal.</b></p>
+       Gere a tradução no navegador com sua cópia do jogo e siga o guia para instalar no Wii U. <b>Sugira o próximo no canal.</b></p>
     <a class="instructions" href="instalacao.html">Primeira vez? Veja como instalar, passo a passo →</a>
     <div class="stats">
       <div class="stat"><b id="st-new" style="font-size:15px">—</b><small>Mais recente</small></div>
@@ -170,7 +171,7 @@ const GITHUB   = "https://github.com/hugopsousa-dev";  // <-- seu GitHub
 const GAMES = [
   {
     titulo:"Fatal Frame: Maiden of Black Water",
-    guia:"guias/FatalFrame-MOBW-PTBR.html", regiao:"EUR · 00050000101D3F00", nota:"Gerador v1.1. Requer conteúdo no SD e instalação adicional do RPX no Wii U por FTP.",
+    assistente:"assistente/?jogo=fatal-frame", guia:"guias/FatalFrame-MOBW-PTBR.html", regiao:"EUR · 00050000101D3F00", nota:"Gere no navegador, sem abrir scripts baixados. Exige conteúdo no SD e etapa adicional do RPX no Wii U por FTP.",
     tipo:"Tradução", cor:"#28ff9a", data:"2026-10-27", novo:true,
 
     links:{ WiiU:"https://github.com/hugopsousa-dev/fatal-frame-mobw-ptbr-wiiu/releases/latest/download/FatalFrame-MOBW_PTBR_WiiU_Patch.zip" },
@@ -178,7 +179,7 @@ const GAMES = [
   },
   {
     titulo:"Need for Speed: Most Wanted U",
-    guia:"guias/NFS-MWU-PTBR.html", regiao:"USA · 0005000010128800", nota:"Gerador v1.1. Selecione os dois BNDLs da sua cópia para criar a pasta pronta para o SD.",
+    assistente:"assistente/?jogo=nfs", guia:"guias/NFS-MWU-PTBR.html", regiao:"USA · 0005000010128800", nota:"Gere no navegador usando os dois BNDLs da sua cópia. A pasta para o SD será criada no computador.",
     tipo:"Tradução", cor:"#ff2bd6", data:"2026-10-27", novo:true,
 
     links:{ WiiU:"https://github.com/hugopsousa-dev/nfs-mwu-ptbr-wiiu/releases/latest/download/NFS-MostWanted-U_PTBR_WiiU.zip" },
@@ -186,7 +187,7 @@ const GAMES = [
   },
   {
     titulo:"Deus Ex: Human Revolution — Director's Cut",
-    guia:"guias/DXHR-PTBR.html", regiao:"USA · 000500001012BA00", nota:"Gerador v1.1 corrigido. Substitui o ZIP v1.0, que continha arquivos de outro jogo. Use os bigfiles da sua cópia.",
+    assistente:"assistente/?jogo=deus-ex", guia:"guias/DXHR-PTBR.html", regiao:"USA · 000500001012BA00", nota:"Gere no navegador com os dois bigfiles da sua cópia. A v1.2 mantém a correção do ZIP antigo de outro jogo.",
     tipo:"Tradução", cor:"#00f0ff", data:"2026-10-27", novo:false,
 
     links:{ WiiU:"https://github.com/hugopsousa-dev/dxhr-ptbr-wiiu/releases/latest/download/DXHR_PTBR_WiiU.zip" },
@@ -205,7 +206,7 @@ function render(list){
 
       return `<a class="dl" href="${g.links[p]}">
         <span class="pf"><span class="dot"></span>${p}</span>
-        <span class="go">BAIXAR ZIP v1.1 ↓</span></a>`;
+        <span class="go">ZIP v1.2 · OPCIONAL ↓</span></a>`;
     }).join('');
     const card=document.createElement('div');
     card.className='card';
@@ -221,6 +222,7 @@ function render(list){
       <div class="body">
         <p class="install-note">${g.regiao}</p>
         <p class="install-note">${g.nota}</p>
+        <a class="web-start" href="${g.assistente}">GERAR NO NAVEGADOR →</a>
         <a class="install-guide" href="${g.guia}">COMO INSTALAR — passo a passo →</a>
         <div class="dls">${dls}</div>
         <div class="foot-link">

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Gerar tradução PT-BR — Huguera</title><link rel="stylesheet" href="app.css"><script type="module" src="app.mjs"></script>
+</head>
+<body><main>
+<nav><a href="../">← Voltar aos jogos</a><a href="../instalacao.html">Como instalar</a></nav>
+<p class="brand">HUGUERA · TRADUÇÕES DE JOGOS</p>
+<h1>Prepare sua tradução pelo navegador</h1>
+<p class="intro">Escolha os arquivos da sua cópia do jogo. O assistente confere a versão e cria uma pasta nova para instalar a tradução.</p>
+<aside class="privacy"><strong>Seus arquivos ficam no computador.</strong> A página baixa apenas os dados do patch. Os originais selecionados são lidos localmente e preservados. Você não precisa abrir scripts baixados ou mudar a segurança do Mac.</aside>
+<div id="unsupported" class="notice" hidden>Este navegador não oferece os recursos necessários para gravar os arquivos. Abra esta página no <strong>Google Chrome ou Microsoft Edge atualizado, em um computador</strong>. Não é necessário instalar Python.</div>
+<noscript><p class="notice">Ative o JavaScript para usar o assistente. Os arquivos do jogo são processados localmente.</p></noscript>
+<form id="form"><fieldset id="fields">
+<section><h2>1. Confira o jogo e a região</h2>
+<label for="game">Jogo</label><select id="game"><option value="fatal-frame">Fatal Frame / Project Zero</option><option value="nfs">Need for Speed: Most Wanted U</option><option value="deus-ex">Deus Ex: Human Revolution — Director’s Cut</option></select>
+<p id="compatibility" class="detail"></p><p id="requirements"></p><p id="fatal-note" class="notice" hidden>Fatal Frame precisa de <strong>duas etapas</strong>: conteúdo no SD e executável RPX compatível no Wii U por FTP. O guia explica como guardar o original, instalar e restaurar.</p>
+</section>
+<section><h2>2. Selecione os dois arquivos originais</h2><p>Use a sua cópia extraída do jogo, sem tradução anterior. Não selecione o ZIP da tradução. Arquivos incompatíveis serão recusados antes de gerar a saída.</p><div id="inputs"></div></section>
+<section><h2>3. Escolha onde salvar</h2><p>Crie uma pasta vazia chamada <strong>HUGUERA</strong> no computador e selecione apenas essa pasta. Dentro dela será criada uma nova pasta <strong>SAIDA_…</strong>. Escolha uma pasta no computador, sem gravar diretamente no SD.</p><button type="button" id="choose">Selecionar pasta HUGUERA…</button><p id="destination" class="detail">Nenhuma pasta selecionada.</p><p>O navegador pedirá sua permissão para gravar nessa pasta. Os originais não serão substituídos.</p></section>
+<button id="start" class="primary" type="submit" disabled>GERAR TRADUÇÃO</button>
+</fieldset></form>
+<section id="status-panel" aria-label="Andamento"><p id="status" role="status" aria-live="polite">Selecione os arquivos e onde salvar para começar.</p><progress id="progress" max="1" value="0" hidden></progress><button id="cancel" type="button" hidden>Cancelar geração</button><div id="success" hidden><h2>Arquivos conferidos!</h2><p id="result-folder"></p><p>Abra <strong>COMO_INSTALAR.html</strong> dentro da nova pasta. Ele mostra o que copiar para o SD e, no Fatal Frame, como instalar também o RPX.</p><p>Os arquivos foram gerados no computador. O teste no seu Wii U ainda precisa ser feito.</p></div></section>
+<footer><a id="specific-guide" href="../instalacao.html">Guia completo deste jogo</a> · <a href="https://github.com/hugopsousa-dev/hugopsousa-dev.github.io/tree/main/assistente">Consultar o código do assistente</a><p>Tradução gratuita de fã. Não inclui o jogo. Confira o endereço: <strong>hugopsousa-dev.github.io</strong>.</p></footer>
+</main></body></html>
